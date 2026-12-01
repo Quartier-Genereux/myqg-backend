@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_volonteer_volonteer_requirements",
+  "info": {
+    "displayName": "VolunteerRequirement",
+    "icon": "user"
+  },
+  "options": {},
+  "attributes": {
+    "role": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::user-role.user-role"
+    },
+    "minVolunteers": {
+      "type": "integer",
+      "required": true,
+      "min": 0
+    },
+    "maxVolunteers": {
+      "type": "integer",
+      "required": false,
+      "min": 0
+    }
+  },
+  "config": {}
+}

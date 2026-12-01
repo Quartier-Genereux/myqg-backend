@@ -1,0 +1,51 @@
+{
+  "kind": "collectionType",
+  "collectionName": "shift_registrations",
+  "info": {
+    "singularName": "shift-registration",
+    "pluralName": "shift-registrations",
+    "displayName": "ShiftRegistration"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "shift": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::shift.shift",
+      "required": true,
+      "inversedBy": "shift_registrations"
+    },
+    "role": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::user-role.user-role",
+      "required": true
+    },
+    "registrationStatus": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "confirmed",
+        "cancelled",
+        "waitlisted"
+      ]
+    },
+    "registeredAt": {
+      "type": "datetime",
+      "required": true
+    },
+    "cancelledAt": {
+      "type": "datetime"
+    },
+    "volunteer": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::volunteer.volunteer",
+      "required": true,
+      "inversedBy": "shift_registrations"
+    }
+  }
+}

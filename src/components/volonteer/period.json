@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_volonteer_periods",
+  "info": {
+    "displayName": "Period",
+    "icon": "clock"
+  },
+  "options": {},
+  "attributes": {
+    "startTime": {
+      "type": "time",
+      "required": true
+    },
+    "endTime": {
+      "type": "time",
+      "required": true
+    }
+  },
+  "config": {}
+}

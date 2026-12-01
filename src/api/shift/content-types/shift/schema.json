@@ -1,0 +1,49 @@
+{
+  "kind": "collectionType",
+  "collectionName": "shifts",
+  "info": {
+    "singularName": "shift",
+    "pluralName": "shifts",
+    "displayName": "Shift"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "generationKey": {
+      "type": "string",
+      "unique": true
+    },
+    "startTime": {
+      "type": "datetime"
+    },
+    "endTime": {
+      "type": "datetime"
+    },
+    "shiftStatus": {
+      "type": "enumeration",
+      "required": true,
+      "default": "open",
+      "enum": [
+        "open",
+        "cancelled",
+        "closed"
+      ]
+    },
+    "shift_registrations": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::shift-registration.shift-registration",
+      "mappedBy": "shift"
+    },
+    "requirements": {
+      "type": "component",
+      "component": "volunteer.volunteer-requirement",
+      "repeatable": true
+    },
+    "label": {
+      "type": "string"
+    }
+  }
+}

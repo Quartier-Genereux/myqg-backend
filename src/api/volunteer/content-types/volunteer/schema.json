@@ -1,0 +1,50 @@
+{
+  "kind": "collectionType",
+  "collectionName": "volunteers",
+  "info": {
+    "singularName": "volunteer",
+    "pluralName": "volunteers",
+    "displayName": "Volunteer"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "user": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::users-permissions.user",
+      "required": true,
+      "inversedBy": "volunteer"
+    },
+    "roles": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::user-role.user-role",
+      "inversedBy": "volunteers"
+    },
+    "shift_registrations": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::shift-registration.shift-registration",
+      "mappedBy": "volunteer"
+    },
+    "birthday": {
+      "type": "date"
+    },
+    "isActive": {
+      "type": "boolean",
+      "required": true,
+      "default": false
+    },
+    "drupalUid": {
+      "type": "integer",
+      "required": false,
+      "unique": true
+    },
+    "drupalServices": {
+      "type": "integer"
+    }
+  }
+}

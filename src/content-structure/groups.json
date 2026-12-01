@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "sections": {
+    "collectionTypes": {
+      "groups": [
+        {
+          "children": [
+            {
+              "type": "contentType",
+              "uid": "api::shift-recurrence.shift-recurrence"
+            }
+          ],
+          "parent": null,
+          "name": "Recurrence",
+          "id": "grp_36a33bfdbe214c70a222bc0b"
+        }
+      ]
+    },
+    "singleTypes": {
+      "groups": []
+    }
+  }
+}
