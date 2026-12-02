@@ -2,3 +2,28 @@ allowBuilds:
   '@swc/core': true
   core-js-pure: true
   esbuild: true
+minimumReleaseAgeExclude:
+  - '@strapi/admin@5.65.0'
+  - '@strapi/cloud-cli@5.65.0'
+  - '@strapi/content-manager@5.65.0'
+  - '@strapi/content-releases@5.65.0'
+  - '@strapi/content-type-builder@5.65.0'
+  - '@strapi/core@5.65.0'
+  - '@strapi/data-transfer@5.65.0'
+  - '@strapi/database@5.65.0'
+  - '@strapi/email@5.65.0'
+  - '@strapi/generators@5.65.0'
+  - '@strapi/i18n@5.65.0'
+  - '@strapi/logger@5.65.0'
+  - '@strapi/openapi@5.65.0'
+  - '@strapi/permissions@5.65.0'
+  - '@strapi/plugin-cloud@5.65.0'
+  - '@strapi/plugin-users-permissions@5.65.0'
+  - '@strapi/provider-email-sendmail@5.65.0'
+  - '@strapi/provider-upload-local@5.65.0'
+  - '@strapi/review-workflows@5.65.0'
+  - '@strapi/strapi@5.65.0'
+  - '@strapi/types@5.65.0'
+  - '@strapi/typescript-utils@5.65.0'
+  - '@strapi/upload@5.65.0'
+  - '@strapi/utils@5.65.0'
