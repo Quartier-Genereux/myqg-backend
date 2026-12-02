@@ -59,3 +59,12 @@ Feel free to check out the [Strapi GitHub repository](https://github.com/strapi/
 ---
 
 <sub>🤫 Psst! [Strapi is hiring](https://strapi.io/careers).</sub>
+
+
+## Run locally
+
+docker compose -f deploy/docker-compose.yml --env-file ~/Boulot/QG/myqg-backend/.env.docker up -d --build
+
+## run migration
+
+docker exec -it 0435756433e2 node scripts/migration/migrate-drupal-users.cjs --apply

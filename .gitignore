@@ -122,6 +122,7 @@ coverage
 ############################
 
 .env
+.env.docker
 license.txt
 exports
 .strapi
@@ -129,3 +130,8 @@ dist
 build
 .strapi-updater.json
 .strapi-cloud.json
+
+
+# Drupal migration data
+scripts/migration/drupal-users.tsv
+scripts/migration/drupal-users-services.tsv

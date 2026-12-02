@@ -6,6 +6,7 @@ WORKDIR /app
 
 # Enable pnpm through Corepack
 RUN corepack enable
+RUN pnpm --version
 
 # Copy dependency manifests
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./

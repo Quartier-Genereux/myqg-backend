@@ -2,22 +2,24 @@ services:
   api:
     image: myqg-backend:local
     build:
-      context: .
-      dockerfile: Dockerfile
+      context: ..
+      dockerfile: ./Dockerfile
     restart: unless-stopped
     env_file:
-      - .env.docker
+      - ../.env.docker
     environment:
       NODE_ENV: production
       HOST: 0.0.0.0
-      PORT: 1337
+      PORT: 1338
       DATABASE_CLIENT: postgres
       DATABASE_HOST: db
       DATABASE_PORT: 5432
     ports:
-      - "127.0.0.1:1337:1337"
+      - "127.0.0.1:1338:1338"
     volumes:
       - uploads:/app/public/uploads
+      - ../scripts/migration/drupal-users.tsv:/app/drupal-users.tsv:ro
+      - ./scripts/migration/drupal-users-services.tsv:/app/drupal-users-services.tsv:ro
     depends_on:
       db:
         condition: service_healthy

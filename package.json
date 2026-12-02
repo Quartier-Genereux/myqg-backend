@@ -39,6 +39,7 @@
     "node": ">=22.0.0 <=26.x.x",
     "npm": ">=6.0.0"
   },
+  "packageManager": "pnpm@12.25.1",
   "strapi": {
     "uuid": "82ffa9dd-4d3b-41b0-b5ec-2eec6976cdb4",
     "installId": "1d8746219112542e7151598f84d2862b5ff933c85c3db079c932d8b7107040cd"
