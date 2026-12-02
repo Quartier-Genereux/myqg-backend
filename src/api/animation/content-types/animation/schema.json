@@ -1,0 +1,38 @@
+{
+  "kind": "collectionType",
+  "collectionName": "animations",
+  "info": {
+    "singularName": "animation",
+    "pluralName": "animations",
+    "displayName": "Animation"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "Title": {
+      "type": "string"
+    },
+    "animation_category": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::animation-category.animation-category",
+      "required": true,
+      "inversedBy": "animations"
+    },
+    "startTime": {
+      "type": "datetime",
+      "required": true
+    },
+    "endTime": {
+      "type": "datetime",
+      "required": true
+    },
+    "requirements": {
+      "type": "component",
+      "component": "volunteer.volunteer-requirement",
+      "repeatable": true
+    }
+  }
+}

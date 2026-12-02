@@ -87,4 +87,7 @@ ORDER BY drupal_services DESC;
 ## Run migration
 ```
 node scripts/migration/migrate-drupal-users.cjs --apply
+
+# in production:
+docker compose --env-file .env -f compose.production.yml exec api   node scripts/migration/migrate-drupal-users.cjs --apply
 ```

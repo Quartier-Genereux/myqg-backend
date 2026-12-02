@@ -1,0 +1,36 @@
+{
+  "kind": "collectionType",
+  "collectionName": "animation_categories",
+  "info": {
+    "singularName": "animation-category",
+    "pluralName": "animation-categories",
+    "displayName": "AnimationCategory"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "type": {
+      "type": "enumeration",
+      "required": true,
+      "default": "public",
+      "enum": [
+        "public",
+        "private",
+        "internal",
+        "external"
+      ]
+    },
+    "animations": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::animation.animation",
+      "mappedBy": "animation_category"
+    }
+  }
+}

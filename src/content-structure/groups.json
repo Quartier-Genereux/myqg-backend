@@ -4,15 +4,30 @@
     "collectionTypes": {
       "groups": [
         {
-          "children": [
-            {
-              "type": "contentType",
-              "uid": "api::shift-recurrence.shift-recurrence"
-            }
-          ],
           "parent": null,
           "name": "Recurrence",
-          "id": "grp_36a33bfdbe214c70a222bc0b"
+          "id": "grp_36a33bfdbe214c70a222bc0b",
+          "children": [
+            {
+              "uid": "api::shift-recurrence.shift-recurrence",
+              "type": "contentType"
+            }
+          ]
+        },
+        {
+          "parent": null,
+          "name": "Animation",
+          "id": "grp_50e8fa1256cd49e38f1623ee",
+          "children": [
+            {
+              "uid": "api::animation-category.animation-category",
+              "type": "contentType"
+            },
+            {
+              "uid": "api::animation.animation",
+              "type": "contentType"
+            }
+          ]
         }
       ]
     },

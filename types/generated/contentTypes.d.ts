@@ -480,6 +480,83 @@ export interface AdminUser extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiAnimationCategoryAnimationCategory
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'animation_categories';
+  info: {
+    displayName: 'AnimationCategory';
+    pluralName: 'animation-categories';
+    singularName: 'animation-category';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    animations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::animation.animation'
+    >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::animation-category.animation-category'
+    > &
+      Schema.Attribute.Private;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    publishedAt: Schema.Attribute.DateTime;
+    type: Schema.Attribute.Enumeration<
+      ['public', 'private', 'internal', 'external']
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'public'>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiAnimationAnimation extends Struct.CollectionTypeSchema {
+  collectionName: 'animations';
+  info: {
+    displayName: 'Animation';
+    pluralName: 'animations';
+    singularName: 'animation';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    animation_category: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::animation-category.animation-category'
+    > &
+      Schema.Attribute.Required;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    endTime: Schema.Attribute.DateTime & Schema.Attribute.Required;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::animation.animation'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    requirements: Schema.Attribute.Component<
+      'volunteer.volunteer-requirement',
+      true
+    >;
+    startTime: Schema.Attribute.DateTime & Schema.Attribute.Required;
+    Title: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiShiftRecurrenceShiftRecurrence
   extends Struct.CollectionTypeSchema {
   collectionName: 'shift_recurrences';
@@ -1227,6 +1304,8 @@ declare module '@strapi/strapi' {
       'admin::transfer-token': AdminTransferToken;
       'admin::transfer-token-permission': AdminTransferTokenPermission;
       'admin::user': AdminUser;
+      'api::animation-category.animation-category': ApiAnimationCategoryAnimationCategory;
+      'api::animation.animation': ApiAnimationAnimation;
       'api::shift-recurrence.shift-recurrence': ApiShiftRecurrenceShiftRecurrence;
       'api::shift-registration.shift-registration': ApiShiftRegistrationShiftRegistration;
       'api::shift.shift': ApiShiftShift;
