@@ -12,7 +12,9 @@ export default {
     },
     options: {
       // Tous les lundis à 2 h.
-      rule: "0 0 2 * * 1",
+      //rule: "0 0 2 * * 1",
+      // Tous les jours à 12 h.
+      rule: "0 0 12 * * *",
       tz: "Europe/Paris",
     },
   },
