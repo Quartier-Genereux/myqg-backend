@@ -529,7 +529,7 @@ export interface ApiAnimationAnimation extends Struct.CollectionTypeSchema {
     draftAndPublish: false;
   };
   attributes: {
-    animation_category: Schema.Attribute.Relation<
+    category: Schema.Attribute.Relation<
       'manyToOne',
       'api::animation-category.animation-category'
     > &
@@ -550,7 +550,7 @@ export interface ApiAnimationAnimation extends Struct.CollectionTypeSchema {
       true
     >;
     startTime: Schema.Attribute.DateTime & Schema.Attribute.Required;
-    Title: Schema.Attribute.String;
+    title: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;

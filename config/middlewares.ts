@@ -7,7 +7,7 @@ const config: Core.Config.Middlewares = [
   {
     name: "strapi::cors",
     config: {
-      origin: ["https://myqg.quartiergenereux.fr"],
+      origin: ["https://myqg.quartiergenereux.fr", "http://localhost:5173"],
       credentials: true,
     },
   },

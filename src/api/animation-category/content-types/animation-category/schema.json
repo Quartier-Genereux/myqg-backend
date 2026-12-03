@@ -30,7 +30,7 @@
       "type": "relation",
       "relation": "oneToMany",
       "target": "api::animation.animation",
-      "mappedBy": "animation_category"
+      "mappedBy": "category"
     }
   }
 }
