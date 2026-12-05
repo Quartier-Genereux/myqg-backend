@@ -557,6 +557,34 @@ export interface ApiAnimationAnimation extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiCodeCode extends Struct.CollectionTypeSchema {
+  collectionName: 'codes';
+  info: {
+    displayName: 'Code';
+    pluralName: 'codes';
+    singularName: 'code';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    code: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<'oneToMany', 'api::code.code'> &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    titre: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiShiftRecurrenceShiftRecurrence
   extends Struct.CollectionTypeSchema {
   collectionName: 'shift_recurrences';
@@ -1306,6 +1334,7 @@ declare module '@strapi/strapi' {
       'admin::user': AdminUser;
       'api::animation-category.animation-category': ApiAnimationCategoryAnimationCategory;
       'api::animation.animation': ApiAnimationAnimation;
+      'api::code.code': ApiCodeCode;
       'api::shift-recurrence.shift-recurrence': ApiShiftRecurrenceShiftRecurrence;
       'api::shift-registration.shift-registration': ApiShiftRegistrationShiftRegistration;
       'api::shift.shift': ApiShiftShift;
