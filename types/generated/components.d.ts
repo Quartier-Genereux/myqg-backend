@@ -1,5 +1,19 @@
 import type { Schema, Struct } from '@strapi/strapi';
 
+export interface MemoEmbededVideo extends Struct.ComponentSchema {
+  collectionName: 'components_memo_embeded_videos';
+  info: {
+    displayName: 'EmbededVideo';
+    icon: 'play';
+  };
+  attributes: {
+    domainName: Schema.Attribute.String;
+    source: Schema.Attribute.Enumeration<['youtube', 'peertube']> &
+      Schema.Attribute.Required;
+    videoId: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface VolonteerPeriod extends Struct.ComponentSchema {
   collectionName: 'components_volonteer_periods';
   info: {
@@ -81,6 +95,7 @@ export interface VolunteerVolunteerRequirement extends Struct.ComponentSchema {
 declare module '@strapi/strapi' {
   export namespace Public {
     export interface ComponentSchemas {
+      'memo.embeded-video': MemoEmbededVideo;
       'volonteer.period': VolonteerPeriod;
       'volonteer.volonteer-requirement': VolonteerVolonteerRequirement;
       'volunteer.period': VolunteerPeriod;

@@ -1,0 +1,31 @@
+{
+  "kind": "collectionType",
+  "collectionName": "sheet_categories",
+  "info": {
+    "singularName": "sheet-category",
+    "pluralName": "sheet-categories",
+    "displayName": "SheetCategory"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "order": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "sheets": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::memo-sheet.memo-sheet",
+      "mappedBy": "category"
+    }
+  }
+}

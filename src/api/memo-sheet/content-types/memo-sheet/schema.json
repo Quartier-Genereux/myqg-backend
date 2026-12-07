@@ -1,0 +1,47 @@
+{
+  "kind": "collectionType",
+  "collectionName": "memo_sheets",
+  "info": {
+    "singularName": "memo-sheet",
+    "pluralName": "memo-sheets",
+    "displayName": "MemoSheet"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "order": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "file": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "category": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::sheet-category.sheet-category",
+      "required": true,
+      "inversedBy": "sheets"
+    },
+    "video": {
+      "type": "component",
+      "component": "memo.embeded-video",
+      "repeatable": false
+    }
+  }
+}

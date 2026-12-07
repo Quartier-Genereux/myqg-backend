@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_memo_embeded_videos",
+  "info": {
+    "displayName": "EmbededVideo",
+    "icon": "play"
+  },
+  "options": {},
+  "attributes": {
+    "source": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "youtube",
+        "peertube"
+      ]
+    },
+    "videoId": {
+      "type": "string",
+      "required": true
+    },
+    "domainName": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

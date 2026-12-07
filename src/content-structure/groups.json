@@ -28,6 +28,21 @@
               "type": "contentType"
             }
           ]
+        },
+        {
+          "parent": null,
+          "name": "Memo",
+          "id": "grp_4f6ff6b891d0438f8d08596f",
+          "children": [
+            {
+              "uid": "api::memo-sheet.memo-sheet",
+              "type": "contentType"
+            },
+            {
+              "uid": "api::sheet-category.sheet-category",
+              "type": "contentType"
+            }
+          ]
         }
       ]
     },

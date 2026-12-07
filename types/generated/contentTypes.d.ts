@@ -585,6 +585,82 @@ export interface ApiCodeCode extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiMemoSheetMemoSheet extends Struct.CollectionTypeSchema {
+  collectionName: 'memo_sheets';
+  info: {
+    displayName: 'MemoSheet';
+    pluralName: 'memo-sheets';
+    singularName: 'memo-sheet';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    category: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::sheet-category.sheet-category'
+    > &
+      Schema.Attribute.Required;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    file: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::memo-sheet.memo-sheet'
+    > &
+      Schema.Attribute.Private;
+    order: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique;
+    publishedAt: Schema.Attribute.DateTime;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    video: Schema.Attribute.Component<'memo.embeded-video', false>;
+  };
+}
+
+export interface ApiSheetCategorySheetCategory
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'sheet_categories';
+  info: {
+    displayName: 'SheetCategory';
+    pluralName: 'sheet-categories';
+    singularName: 'sheet-category';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::sheet-category.sheet-category'
+    > &
+      Schema.Attribute.Private;
+    order: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique;
+    publishedAt: Schema.Attribute.DateTime;
+    sheets: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::memo-sheet.memo-sheet'
+    >;
+    title: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiShiftRecurrenceShiftRecurrence
   extends Struct.CollectionTypeSchema {
   collectionName: 'shift_recurrences';
@@ -1335,6 +1411,8 @@ declare module '@strapi/strapi' {
       'api::animation-category.animation-category': ApiAnimationCategoryAnimationCategory;
       'api::animation.animation': ApiAnimationAnimation;
       'api::code.code': ApiCodeCode;
+      'api::memo-sheet.memo-sheet': ApiMemoSheetMemoSheet;
+      'api::sheet-category.sheet-category': ApiSheetCategorySheetCategory;
       'api::shift-recurrence.shift-recurrence': ApiShiftRecurrenceShiftRecurrence;
       'api::shift-registration.shift-registration': ApiShiftRegistrationShiftRegistration;
       'api::shift.shift': ApiShiftShift;
