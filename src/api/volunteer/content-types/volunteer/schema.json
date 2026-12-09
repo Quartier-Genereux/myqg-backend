@@ -18,6 +18,19 @@
       "required": true,
       "inversedBy": "volunteer"
     },
+    "firstName": {
+      "type": "string",
+      "required": false
+    },
+    "lastName": {
+      "type": "string"
+    },
+    "pronouns": {
+      "type": "string"
+    },
+    "phoneNumber": {
+      "type": "string"
+    },
     "roles": {
       "type": "relation",
       "relation": "manyToMany",
@@ -45,6 +58,9 @@
     },
     "drupalServices": {
       "type": "integer"
+    },
+    "lastServiceDate": {
+      "type": "datetime"
     }
   }
 }

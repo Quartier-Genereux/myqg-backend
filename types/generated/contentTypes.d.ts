@@ -843,15 +843,20 @@ export interface ApiVolunteerVolunteer extends Struct.CollectionTypeSchema {
       Schema.Attribute.Private;
     drupalServices: Schema.Attribute.Integer;
     drupalUid: Schema.Attribute.Integer & Schema.Attribute.Unique;
+    firstName: Schema.Attribute.String;
     isActive: Schema.Attribute.Boolean &
       Schema.Attribute.Required &
       Schema.Attribute.DefaultTo<false>;
+    lastName: Schema.Attribute.String;
+    lastServiceDate: Schema.Attribute.DateTime;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::volunteer.volunteer'
     > &
       Schema.Attribute.Private;
+    phoneNumber: Schema.Attribute.String;
+    pronouns: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
     roles: Schema.Attribute.Relation<'manyToMany', 'api::user-role.user-role'>;
     shift_registrations: Schema.Attribute.Relation<

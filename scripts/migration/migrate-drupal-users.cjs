@@ -52,7 +52,18 @@ function parseTSV(filePath, services) {
 
   const headers = lines[0].split("\t");
 
-  const expectedHeaders = ["uid", "name", "mail", "roles"];
+  const expectedHeaders = [
+    "uid",
+    "name",
+    "mail",
+    "status",
+    "roles",
+    "field_prenom_value",
+    "field_nom_value",
+    "field_phone_value",
+    "created",
+    "changed",
+  ];
 
   for (const header of expectedHeaders) {
     if (!headers.includes(header)) {
@@ -69,12 +80,18 @@ function parseTSV(filePath, services) {
       line: index + 2,
       uid: Number(row.uid),
       username: row.name.trim(),
+      firstName: row.field_prenom_value,
+      lastName: row.field_nom_value,
+      phone: row.field_phone_value,
+      created: new Date(parseInt(row.created) * 1000),
+      changed: new Date(parseInt(row.changed) * 1000),
       email: row.mail.trim().toLowerCase(),
       drupalRoles: row.roles
         .split("|")
         .map((role) => role.trim())
         .filter(Boolean),
-      drupalServices: services[row.uid] ?? 0,
+      drupalServices: services[row.uid]?.total ?? 0,
+      drupalLastService: services[row.uid]?.last ?? null,
     };
   });
 }
@@ -90,7 +107,12 @@ function parseServicesTSV(filePath) {
 
   const headers = lines[0].split("\t");
 
-  const expectedHeaders = ["uid", "name", "drupal_services"];
+  const expectedHeaders = [
+    "uid",
+    "name",
+    "drupal_services",
+    "drupal_last_service",
+  ];
 
   for (const header of expectedHeaders) {
     if (!headers.includes(header)) {
@@ -105,14 +127,20 @@ function parseServicesTSV(filePath) {
       const row = Object.fromEntries(
         headers.map((header, i) => [header, values[i] ?? ""]),
       );
-
       return {
         uid: Number(row.uid),
         drupal_services: Number(row.drupal_services),
+        drupal_last_service:
+          row.drupal_last_service === "NULL"
+            ? null
+            : new Date(row.drupal_last_service),
       };
     })
     .reduce((acc, line) => {
-      acc[line.uid] = line.drupal_services;
+      acc[line.uid] = {
+        last: line.drupal_last_service,
+        total: line.drupal_services,
+      };
       return acc;
     }, {});
 }
@@ -312,11 +340,47 @@ async function createUser(strapi, source, technicalRole) {
 async function importUser(strapi, source, roleDocuments, technicalRole) {
   const existingVolunteer = await findVolunteerByDrupalUid(strapi, source.uid);
 
+  const businessRoles = resolveRoles(source.drupalRoles);
+  const roles = businessRoles.map((name) => roleDocuments[name]);
+
   if (existingVolunteer) {
+    console.log({
+      drupalUid: source.uid,
+      isActive: true,
+      drupalServices: source.drupalServices,
+      firstName: source.firstName,
+      lastName: source.lastName,
+      phone: source.phone,
+      lastServiceDate: source.drupalLastService,
+      createdAt: source.created,
+      updatedAt: source.changed,
+      roles: {
+        connect: roles.map((role) => role.documentId),
+      },
+    });
+    await strapi.db.query(VOLUNTEER_UID).update({
+      where: {
+        documentId: existingVolunteer.documentId,
+      },
+      data: {
+        drupalUid: source.uid,
+        isActive: true,
+        drupalServices: source.drupalServices,
+        firstName: source.firstName,
+        lastName: source.lastName,
+        phone: source.phone,
+        lastServiceDate: source.drupalLastService,
+        createdAt: source.created,
+        updatedAt: source.changed,
+        roles: {
+          connect: roles.map((role) => role.id),
+        },
+      },
+      status: "published",
+    });
+
     return { status: "already-imported", source };
   }
-
-  const businessRoles = resolveRoles(source.drupalRoles);
 
   let user = await findExistingUser(strapi, source.username, source.email);
 
@@ -340,19 +404,23 @@ async function importUser(strapi, source, roleDocuments, technicalRole) {
     );
   }
 
-  const roles = businessRoles.map((name) => roleDocuments[name]);
-
   const volunteerData = {
     drupalUid: source.uid,
-    isActive: source.drupalRoles.includes("Actif"),
+    isActive: true,
     user: user.documentId,
     drupalServices: source.drupalServices,
+    firstName: source.firstName,
+    lastName: source.lastName,
+    phone: source.phone,
+    lastServiceDate: source.drupalLastService,
+    createdAt: source.created,
+    updatedAt: source.changed,
     roles: {
       connect: roles.map((role) => role.documentId),
     },
   };
 
-  const volunteer = await strapi.documents(VOLUNTEER_UID).create({
+  const volunteer = await strapi.db.documents(VOLUNTEER_UID).create({
     data: volunteerData,
     status: "published",
   });
@@ -388,6 +456,12 @@ async function main() {
   if (!APPLY) {
     console.log("DRY-RUN: no data has been written.");
     console.log("Run with --apply to execute the migration.");
+
+    /*for (const user of users) {
+      console.log(
+        `${user.username} - ${user.firstName} - ${user.lastName} - ${user.created} - ${user.drupalServices} - ${user.drupalLastService}`,
+      );
+    }*/
     return;
   }
 

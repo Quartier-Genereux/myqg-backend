@@ -26,10 +26,18 @@ SELECT
     u.name,
     u.mail,
     u.status,
-    GROUP_CONCAT(r.name ORDER BY r.rid SEPARATOR '|') AS roles
+    GROUP_CONCAT(r.name ORDER BY r.rid SEPARATOR '|') AS roles,
+    fp.field_prenom_value,
+    fn.field_nom_value,
+    phone.field_phone_value,
+    u.created,
+    u.changed
 FROM users u
 LEFT JOIN users_roles ur ON ur.uid = u.uid
 LEFT JOIN role r ON r.rid = ur.rid
+LEFT JOIN field_data_field_prenom fp ON fp.entity_id = u.uid
+LEFT JOIN field_data_field_nom fn ON fn.entity_id = u.uid
+LEFT JOIN field_data_field_phone phone ON phone.entity_id = u.uid
 WHERE u.uid > 0
   AND u.status = 1
   AND u.uid NOT IN (
@@ -45,12 +53,14 @@ sudo mariadb drupal_migration --batch --raw -e "
 SELECT
     u.uid,
     u.name,
-    COUNT(DISTINCT past_services.nid) AS drupal_services
+    COUNT(DISTINCT past_services.nid) AS drupal_services,
+    MAX(past_services.service_date) AS drupal_last_service
 FROM users u
 LEFT JOIN (
-    SELECT DISTINCT
+    SELECT
         assignments.uid,
-        assignments.nid
+        assignments.nid,
+        MAX(d.field_date_value) AS service_date
     FROM (
         SELECT field_bg_uid AS uid, entity_id AS nid
         FROM field_data_field_bg
@@ -77,6 +87,7 @@ LEFT JOIN (
        AND d.entity_type = 'node'
        AND d.deleted = 0
        AND d.field_date_value < CURDATE()
+    GROUP BY assignments.uid, assignments.nid
 ) past_services ON past_services.uid = u.uid
 WHERE u.uid > 0
 GROUP BY u.uid, u.name
@@ -85,6 +96,7 @@ ORDER BY drupal_services DESC;
 ```
 
 ## Run migration
+
 ```
 node scripts/migration/migrate-drupal-users.cjs --apply
 
