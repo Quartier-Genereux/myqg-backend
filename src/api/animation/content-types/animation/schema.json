@@ -33,6 +33,12 @@
       "type": "component",
       "component": "volunteer.volunteer-requirement",
       "repeatable": true
+    },
+    "registrations": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::animation-registration.animation-registration",
+      "mappedBy": "animation"
     }
   }
 }

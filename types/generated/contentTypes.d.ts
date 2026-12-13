@@ -518,6 +518,52 @@ export interface ApiAnimationCategoryAnimationCategory
   };
 }
 
+export interface ApiAnimationRegistrationAnimationRegistration
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'animation_registrations';
+  info: {
+    displayName: 'AnimationRegistration';
+    pluralName: 'animation-registrations';
+    singularName: 'animation-registration';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    animation: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::animation.animation'
+    > &
+      Schema.Attribute.Required;
+    cancelledAt: Schema.Attribute.DateTime;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::animation-registration.animation-registration'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    registeredAt: Schema.Attribute.DateTime & Schema.Attribute.Required;
+    registrationStatus: Schema.Attribute.Enumeration<
+      ['confirmed', 'cancelled', 'waitlisted']
+    > &
+      Schema.Attribute.Required;
+    role: Schema.Attribute.Relation<'oneToOne', 'api::user-role.user-role'> &
+      Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    volunteer: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::volunteer.volunteer'
+    > &
+      Schema.Attribute.Required;
+  };
+}
+
 export interface ApiAnimationAnimation extends Struct.CollectionTypeSchema {
   collectionName: 'animations';
   info: {
@@ -545,6 +591,10 @@ export interface ApiAnimationAnimation extends Struct.CollectionTypeSchema {
     > &
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
+    registrations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::animation-registration.animation-registration'
+    >;
     requirements: Schema.Attribute.Component<
       'volunteer.volunteer-requirement',
       true
@@ -837,6 +887,10 @@ export interface ApiVolunteerVolunteer extends Struct.CollectionTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
+    animation_registrations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::animation-registration.animation-registration'
+    >;
     birthday: Schema.Attribute.Date;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -1414,6 +1468,7 @@ declare module '@strapi/strapi' {
       'admin::transfer-token-permission': AdminTransferTokenPermission;
       'admin::user': AdminUser;
       'api::animation-category.animation-category': ApiAnimationCategoryAnimationCategory;
+      'api::animation-registration.animation-registration': ApiAnimationRegistrationAnimationRegistration;
       'api::animation.animation': ApiAnimationAnimation;
       'api::code.code': ApiCodeCode;
       'api::memo-sheet.memo-sheet': ApiMemoSheetMemoSheet;

@@ -8,7 +8,7 @@ const UID = {
   closurePeriod: "api::closure-period.closure-period",
 } as const;
 
-const GENERATION_HORIZON_DAYS = 3;
+const GENERATION_HORIZON_DAYS = 7;
 
 function formatDate(date: Date): string {
   return [

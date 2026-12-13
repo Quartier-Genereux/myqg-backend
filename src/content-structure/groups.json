@@ -26,6 +26,10 @@
             {
               "uid": "api::animation.animation",
               "type": "contentType"
+            },
+            {
+              "uid": "api::animation-registration.animation-registration",
+              "type": "contentType"
             }
           ]
         },

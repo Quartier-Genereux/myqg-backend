@@ -61,6 +61,12 @@
     },
     "lastServiceDate": {
       "type": "datetime"
+    },
+    "animation_registrations": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::animation-registration.animation-registration",
+      "mappedBy": "volunteer"
     }
   }
 }

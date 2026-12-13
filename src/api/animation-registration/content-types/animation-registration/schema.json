@@ -1,0 +1,51 @@
+{
+  "kind": "collectionType",
+  "collectionName": "animation_registrations",
+  "info": {
+    "singularName": "animation-registration",
+    "pluralName": "animation-registrations",
+    "displayName": "AnimationRegistration"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "animation": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::animation.animation",
+      "required": true,
+      "inversedBy": "registrations"
+    },
+    "role": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::user-role.user-role",
+      "required": true
+    },
+    "registrationStatus": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "confirmed",
+        "cancelled",
+        "waitlisted"
+      ]
+    },
+    "registeredAt": {
+      "type": "datetime",
+      "required": true
+    },
+    "cancelledAt": {
+      "type": "datetime"
+    },
+    "volunteer": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::volunteer.volunteer",
+      "required": true,
+      "inversedBy": "animation_registrations"
+    }
+  }
+}
