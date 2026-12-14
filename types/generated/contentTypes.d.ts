@@ -842,6 +842,45 @@ export interface ApiShiftShift extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiUserEventUserEvent extends Struct.CollectionTypeSchema {
+  collectionName: 'user_events';
+  info: {
+    displayName: 'UserEvent';
+    pluralName: 'user-events';
+    singularName: 'user-event';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    eventType: Schema.Attribute.Enumeration<
+      ['login', 'logout', 'token_refresh', 'codes_access']
+    > &
+      Schema.Attribute.Required;
+    ipAddress: Schema.Attribute.String;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::user-event.user-event'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    sessionId: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    user: Schema.Attribute.Relation<
+      'oneToOne',
+      'plugin::users-permissions.user'
+    > &
+      Schema.Attribute.Required;
+    userAgent: Schema.Attribute.String;
+  };
+}
+
 export interface ApiUserRoleUserRole extends Struct.CollectionTypeSchema {
   collectionName: 'user_roles';
   info: {
@@ -1476,6 +1515,7 @@ declare module '@strapi/strapi' {
       'api::shift-recurrence.shift-recurrence': ApiShiftRecurrenceShiftRecurrence;
       'api::shift-registration.shift-registration': ApiShiftRegistrationShiftRegistration;
       'api::shift.shift': ApiShiftShift;
+      'api::user-event.user-event': ApiUserEventUserEvent;
       'api::user-role.user-role': ApiUserRoleUserRole;
       'api::volunteer.volunteer': ApiVolunteerVolunteer;
       'plugin::content-releases.release': PluginContentReleasesRelease;
