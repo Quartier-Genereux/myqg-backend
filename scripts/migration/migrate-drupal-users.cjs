@@ -344,10 +344,8 @@ async function importUser(strapi, source, roleDocuments, technicalRole) {
   const roles = businessRoles.map((name) => roleDocuments[name]);
 
   if (existingVolunteer) {
-    await strapi.db.query(VOLUNTEER_UID).update({
-      where: {
-        documentId: existingVolunteer.documentId,
-      },
+    await strapi.documents(VOLUNTEER_UID).update({
+      documentId: existingVolunteer.documentId,
       data: {
         drupalUid: source.uid,
         isActive: true,
