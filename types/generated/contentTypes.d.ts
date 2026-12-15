@@ -923,7 +923,7 @@ export interface ApiVolunteerVolunteer extends Struct.CollectionTypeSchema {
     singularName: 'volunteer';
   };
   options: {
-    draftAndPublish: true;
+    draftAndPublish: false;
   };
   attributes: {
     animation_registrations: Schema.Attribute.Relation<

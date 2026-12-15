@@ -14,12 +14,12 @@ export async function hasRole(
     .findFirst({
       filters: {
         user: {
-          id: { $eq: user.id },
+          documentId: { $eq: user.documentId },
         },
       },
       populate: { roles: true },
     });
-  if (!volunteer) return false;
 
+  if (!volunteer) return false;
   return volunteer.roles?.some((role) => role.name === roleName);
 }

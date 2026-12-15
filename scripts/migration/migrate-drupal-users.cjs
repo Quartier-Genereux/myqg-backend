@@ -344,20 +344,6 @@ async function importUser(strapi, source, roleDocuments, technicalRole) {
   const roles = businessRoles.map((name) => roleDocuments[name]);
 
   if (existingVolunteer) {
-    console.log({
-      drupalUid: source.uid,
-      isActive: true,
-      drupalServices: source.drupalServices,
-      firstName: source.firstName,
-      lastName: source.lastName,
-      phone: source.phone,
-      lastServiceDate: source.drupalLastService,
-      createdAt: source.created,
-      updatedAt: source.changed,
-      roles: {
-        connect: roles.map((role) => role.documentId),
-      },
-    });
     await strapi.db.query(VOLUNTEER_UID).update({
       where: {
         documentId: existingVolunteer.documentId,
@@ -373,10 +359,9 @@ async function importUser(strapi, source, roleDocuments, technicalRole) {
         createdAt: source.created,
         updatedAt: source.changed,
         roles: {
-          connect: roles.map((role) => role.id),
+          connect: roles.map((role) => role.documentId),
         },
       },
-      status: "published",
     });
 
     return { status: "already-imported", source };
@@ -422,7 +407,6 @@ async function importUser(strapi, source, roleDocuments, technicalRole) {
 
   const volunteer = await strapi.db.documents(VOLUNTEER_UID).create({
     data: volunteerData,
-    status: "published",
   });
 
   return {

@@ -40,7 +40,6 @@ export default factories.createCoreController(
           user: user.id,
         },
       });
-      await strapi.documents(UID).publish({ documentId: volunteer.documentId });
 
       ctx.created(volunteer);
     },

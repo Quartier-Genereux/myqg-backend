@@ -12,6 +12,12 @@ export default factories.createCoreRouter("api::volunteer.volunteer", {
         "api::volunteer.can-assign-volunteer-roles",
       ],
     },
+    find: {
+      policies: ["global::is-capitainerie"],
+    },
+    findOne: {
+      policies: ["global::is-capitainerie"],
+    },
     update: {
       policies: [
         "global::is-capitainerie",

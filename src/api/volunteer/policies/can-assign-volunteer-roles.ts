@@ -13,7 +13,7 @@ export default async (
   _config: unknown,
   { strapi }: { strapi: Core.Strapi },
 ) => {
-  const requestedRoles = policyContext.request.body?.data?.roles;
+  const requestedRoles = policyContext.request.body?.data?.roles?.set;
 
   // Aucun changement de rôle demandé
   if (requestedRoles === undefined) {
@@ -39,7 +39,7 @@ export default async (
   );
 
   const newRequestedRoles = requestedRoles.filter(
-    (role) => !existingRoleIds.has(role.documentId),
+    (roleId) => !existingRoleIds.has(roleId),
   );
 
   if (newRequestedRoles.length === 0) return true;
