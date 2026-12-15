@@ -12,5 +12,8 @@ export default factories.createCoreRouter("api::animation.animation", {
     update: {
       policies: ["global::is-animation"],
     },
+    delete: {
+      policies: ["global::is-animation"],
+    },
   },
 });
