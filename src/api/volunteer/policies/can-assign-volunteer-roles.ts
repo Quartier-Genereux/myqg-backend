@@ -42,6 +42,8 @@ export default async (
     (role) => !existingRoleIds.has(role.documentId),
   );
 
+  if (newRequestedRoles.length === 0) return true;
+
   // Récupération des rôles concernés
   const roleDocumentIds = newRequestedRoles
     .map((role: any) => {
