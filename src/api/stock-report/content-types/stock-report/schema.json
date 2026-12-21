@@ -1,0 +1,35 @@
+{
+  "kind": "collectionType",
+  "collectionName": "stock_reports",
+  "info": {
+    "singularName": "stock-report",
+    "pluralName": "stock-reports",
+    "displayName": "StockReport"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "itemName": {
+      "type": "string",
+      "required": true
+    },
+    "active": {
+      "type": "boolean",
+      "required": true,
+      "default": true
+    },
+    "volunteer": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::volunteer.volunteer",
+      "required": true
+    },
+    "shift": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::shift.shift"
+    }
+  }
+}

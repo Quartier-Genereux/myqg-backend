@@ -803,6 +803,46 @@ export interface ApiShiftRegistrationShiftRegistration
   };
 }
 
+export interface ApiShiftReportShiftReport extends Struct.CollectionTypeSchema {
+  collectionName: 'shift_reports';
+  info: {
+    displayName: 'ShiftReport';
+    pluralName: 'shift-reports';
+    singularName: 'shift-report';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    cashFloatServiceEnd: Schema.Attribute.Decimal;
+    cashFloatServiceStart: Schema.Attribute.Decimal;
+    comment: Schema.Attribute.Text;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    deposedInSafeAmount: Schema.Attribute.Decimal &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<0>;
+    envelopeNumber: Schema.Attribute.Integer;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::shift-report.shift-report'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    shift: Schema.Attribute.Relation<'manyToOne', 'api::shift.shift'>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    volunteer: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::volunteer.volunteer'
+    > &
+      Schema.Attribute.Required;
+  };
+}
+
 export interface ApiShiftShift extends Struct.CollectionTypeSchema {
   collectionName: 'shifts';
   info: {
@@ -832,6 +872,10 @@ export interface ApiShiftShift extends Struct.CollectionTypeSchema {
       'oneToMany',
       'api::shift-registration.shift-registration'
     >;
+    shift_reports: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::shift-report.shift-report'
+    >;
     shiftStatus: Schema.Attribute.Enumeration<['open', 'cancelled', 'closed']> &
       Schema.Attribute.Required &
       Schema.Attribute.DefaultTo<'open'>;
@@ -839,6 +883,43 @@ export interface ApiShiftShift extends Struct.CollectionTypeSchema {
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+  };
+}
+
+export interface ApiStockReportStockReport extends Struct.CollectionTypeSchema {
+  collectionName: 'stock_reports';
+  info: {
+    displayName: 'StockReport';
+    pluralName: 'stock-reports';
+    singularName: 'stock-report';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    active: Schema.Attribute.Boolean &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<true>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    itemName: Schema.Attribute.String & Schema.Attribute.Required;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::stock-report.stock-report'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    shift: Schema.Attribute.Relation<'oneToOne', 'api::shift.shift'>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    volunteer: Schema.Attribute.Relation<
+      'oneToOne',
+      'api::volunteer.volunteer'
+    > &
+      Schema.Attribute.Required;
   };
 }
 
@@ -955,6 +1036,10 @@ export interface ApiVolunteerVolunteer extends Struct.CollectionTypeSchema {
     shift_registrations: Schema.Attribute.Relation<
       'oneToMany',
       'api::shift-registration.shift-registration'
+    >;
+    shift_reports: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::shift-report.shift-report'
     >;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -1514,7 +1599,9 @@ declare module '@strapi/strapi' {
       'api::sheet-category.sheet-category': ApiSheetCategorySheetCategory;
       'api::shift-recurrence.shift-recurrence': ApiShiftRecurrenceShiftRecurrence;
       'api::shift-registration.shift-registration': ApiShiftRegistrationShiftRegistration;
+      'api::shift-report.shift-report': ApiShiftReportShiftReport;
       'api::shift.shift': ApiShiftShift;
+      'api::stock-report.stock-report': ApiStockReportStockReport;
       'api::user-event.user-event': ApiUserEventUserEvent;
       'api::user-role.user-role': ApiUserRoleUserRole;
       'api::volunteer.volunteer': ApiVolunteerVolunteer;

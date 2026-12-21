@@ -1,0 +1,45 @@
+{
+  "kind": "collectionType",
+  "collectionName": "shift_reports",
+  "info": {
+    "singularName": "shift-report",
+    "pluralName": "shift-reports",
+    "displayName": "ShiftReport"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "shift": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::shift.shift",
+      "inversedBy": "shift_reports"
+    },
+    "volunteer": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::volunteer.volunteer",
+      "required": true,
+      "inversedBy": "shift_reports"
+    },
+    "deposedInSafeAmount": {
+      "type": "decimal",
+      "required": true,
+      "default": 0
+    },
+    "envelopeNumber": {
+      "type": "integer"
+    },
+    "cashFloatServiceStart": {
+      "type": "decimal"
+    },
+    "cashFloatServiceEnd": {
+      "type": "decimal"
+    },
+    "comment": {
+      "type": "text"
+    }
+  }
+}

@@ -67,6 +67,12 @@
       "relation": "oneToMany",
       "target": "api::animation-registration.animation-registration",
       "mappedBy": "volunteer"
+    },
+    "shift_reports": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::shift-report.shift-report",
+      "mappedBy": "volunteer"
     }
   }
 }
