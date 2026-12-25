@@ -403,7 +403,7 @@ async function importUser(strapi, source, roleDocuments, technicalRole) {
     },
   };
 
-  const volunteer = await strapi.db.documents(VOLUNTEER_UID).create({
+  const volunteer = await strapi.documents(VOLUNTEER_UID).create({
     data: volunteerData,
   });
 
