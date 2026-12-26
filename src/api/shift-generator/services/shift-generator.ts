@@ -5,10 +5,10 @@ const UID = {
   recurrence: "api::shift-recurrence.shift-recurrence",
   shift: "api::shift.shift",
   shiftRequirement: "api::shift-requirement.shift-requirement",
-  closurePeriod: "api::closure-period.closure-period",
+  closingPeriod: "api::closing-period.closing-period",
 } as const;
 
-const GENERATION_HORIZON_DAYS = 7;
+const GENERATION_HORIZON_DAYS = 30;
 
 function formatDate(date: Date): string {
   return [
@@ -69,12 +69,12 @@ export async function generateShifts(strapi: Core.Strapi) {
   });
 
   // Récupération des fermetures qui chevauchent la période.
-  /*const closures = await strapi.documents(UID.closurePeriod).findMany({
+  const closures = await strapi.documents(UID.closingPeriod).findMany({
     filters: {
-      startDate: { $lte: end },
-      endDate: { $gte: start },
+      from: { $lte: end },
+      to: { $gte: start },
     },
-  });*/
+  });
 
   let createdCount = 0;
 
@@ -85,7 +85,6 @@ export async function generateShifts(strapi: Core.Strapi) {
       date = addDays(date, 1)
     ) {
       const occurrenceDate = formatDate(date);
-      console.log(date, date.toISOString(), occurrenceDate);
 
       // Vérification de la période de validité.
       if (occurrenceDate < recurrence.startDate!) continue;
@@ -94,18 +93,38 @@ export async function generateShifts(strapi: Core.Strapi) {
         continue;
       }
 
+      // Vérification des périodes de fermeture.
+      const isClosed = closures.some(
+        (closure) =>
+          occurrenceDate >= closure.from! && occurrenceDate <= closure.to!,
+      );
+
+      if (isClosed) {
+        // Si ce jour est un jour de fermeture, on s'assure que des créneaux n'ont pas été créés par le passé pour ce jour
+        const shifts = await strapi.documents(UID.shift).findMany({
+          filters: {
+            //date: occurrenceDate,
+            startTime: { $gte: date, $lte: addDays(date, 1) },
+            shiftStatus: "open",
+            generationKey: { $notNull: true },
+          },
+        });
+        for (const shift of shifts) {
+          await strapi.documents(UID.shift).update({
+            documentId: shift.documentId,
+            data: {
+              shiftStatus: "cancelled",
+            },
+          });
+          await strapi
+            .documents(UID.shift)
+            .publish({ documentId: shift.documentId });
+        }
+        continue;
+      }
+
       // Vérification du jour de la semaine.
       if (!matchesWeekDay(date, recurrence.weekDay!)) continue;
-
-      console.log("GOGOGO")
-
-      // Vérification des périodes de fermeture.
-      const isClosed = false; /*closures.some(closure =>
-        occurrenceDate >= closure.startDate &&
-        occurrenceDate <= closure.endDate
-      )*/
-
-      if (isClosed) continue;
 
       // Création d'un Shift pour chaque période horaire.
       for (const period of recurrence.periods ?? []) {
@@ -114,7 +133,6 @@ export async function generateShifts(strapi: Core.Strapi) {
           occurrenceDate,
           period.startTime,
         ].join(":");
-        console.log("generationKey", generationKey)
 
         // Vérification de l'existence du créneau.
         const existing = await strapi.documents(UID.shift).findMany({
@@ -163,7 +181,6 @@ export async function generateShifts(strapi: Core.Strapi) {
         if (endHours < startHours) {
           endTime.setDate(endTime.getDate() + 1);
         }
-        console.log(startTime, endTime);
 
         // Création du créneau.
         const shift = await strapi.documents(UID.shift).create({

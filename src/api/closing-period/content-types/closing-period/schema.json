@@ -1,0 +1,26 @@
+{
+  "kind": "collectionType",
+  "collectionName": "closing_periods",
+  "info": {
+    "singularName": "closing-period",
+    "pluralName": "closing-periods",
+    "displayName": "Closing Period"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string"
+    },
+    "from": {
+      "type": "date",
+      "required": true
+    },
+    "to": {
+      "type": "date",
+      "required": true
+    }
+  }
+}

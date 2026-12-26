@@ -607,6 +607,37 @@ export interface ApiAnimationAnimation extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiClosingPeriodClosingPeriod
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'closing_periods';
+  info: {
+    displayName: 'Closing Period';
+    pluralName: 'closing-periods';
+    singularName: 'closing-period';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    from: Schema.Attribute.Date & Schema.Attribute.Required;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::closing-period.closing-period'
+    > &
+      Schema.Attribute.Private;
+    name: Schema.Attribute.String;
+    publishedAt: Schema.Attribute.DateTime;
+    to: Schema.Attribute.Date & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiCodeCode extends Struct.CollectionTypeSchema {
   collectionName: 'codes';
   info: {
@@ -1594,6 +1625,7 @@ declare module '@strapi/strapi' {
       'api::animation-category.animation-category': ApiAnimationCategoryAnimationCategory;
       'api::animation-registration.animation-registration': ApiAnimationRegistrationAnimationRegistration;
       'api::animation.animation': ApiAnimationAnimation;
+      'api::closing-period.closing-period': ApiClosingPeriodClosingPeriod;
       'api::code.code': ApiCodeCode;
       'api::memo-sheet.memo-sheet': ApiMemoSheetMemoSheet;
       'api::sheet-category.sheet-category': ApiSheetCategorySheetCategory;

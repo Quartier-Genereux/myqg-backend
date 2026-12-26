@@ -11,6 +11,10 @@
             {
               "uid": "api::shift-recurrence.shift-recurrence",
               "type": "contentType"
+            },
+            {
+              "uid": "api::closing-period.closing-period",
+              "type": "contentType"
             }
           ]
         },
